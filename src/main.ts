@@ -2,6 +2,7 @@
 import { renderAboutPage } from './about';
 import { renderStudentPage, renderTeacherPage, bindStudentPreview } from './modes';
 import { renderQuiz, bindQuiz } from './quiz';
+import { renderCharacterPage, bindCharacterPage } from './character';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const headerObserver = new ResizeObserver(([entry]) => {
@@ -27,6 +28,12 @@ function applyTheme() {
 
 function render() {
   const route = window.location.hash;
+  if (route === '#character') {
+  document.title = 'Character Customisation | Beat the Bell';
+  app.innerHTML = renderCharacterPage();
+  bindCharacterPage();
+  return;
+  }
   if (route === '#quiz' || route === '#english' || route === '#science') {
     document.title = `GCSE ${route === '#english' ? 'English' : route === '#science' ? 'Science' : 'Maths'} Quiz | Beat the Bell`;
     app.innerHTML = renderQuiz();
@@ -84,6 +91,7 @@ function render() {
       <nav aria-label="Main navigation">
         <a href="#home" ${!role && !isAbout ? 'aria-current="page"' : ''}>Home</a>
         <a href="#student" ${role === 'Student' ? 'aria-current="page"' : ''}>Student</a>
+        <a href="#character">Character</a>
         <a href="#teacher" ${role === 'Teacher' ? 'aria-current="page"' : ''}>Teacher</a>
         <a href="#about" ${isAbout ? 'aria-current="page"' : ''}>About</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to night mode"></button>

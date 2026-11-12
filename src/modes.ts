@@ -30,7 +30,15 @@ export function renderStudentPage(): string {
       <div><h2 id="progress-title">Progress Preview</h2><p class="small-note">Example data &mdash; for demonstration only.</p></div>
       <dl class="stat-strip"><div><dt>Points</dt><dd>240</dd></div><div><dt>Quizzes completed</dt><dd>6</dd></div><div><dt>Latest quiz score</dt><dd>80%</dd></div></dl>
     </section>
-    <p class="mode-note">Character customisation is planned. No account is needed for this preview.</p>
+    
+      <div class="student-character-card">
+        <h2>🐱 Your Character</h2>
+      <p>Customise your character with outfits, colours and accessories!</p>
+      <a href="#character" class="button">
+      🎨 Customise Character
+  </a>
+  </div>
+
     <a class="mode-switch" href="#teacher">Switch to teacher mode</a>
   </section>`;
 }
