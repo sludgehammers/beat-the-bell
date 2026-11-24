@@ -177,7 +177,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .site-header, main, footer { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
 .site-header { position: sticky; top: 0; z-index: 10; width: 100%; padding-inline: max(48px, calc((100% - 1120px) / 2)); background: var(--page-background); min-height: 106px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 18px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; }
-.brand-mark { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; background: var(--cyan); color: #34113f; font-family: monospace; font-size: 27px; letter-spacing: -4px; padding-right: 4px; clip-path: polygon(0 0, 80% 0, 80% 20%, 100% 20%, 100% 100%, 0 100%); }
+.brand-mark { flex-shrink: 0; display: block; width: 36px; height: 36px; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px; }
 nav a { text-decoration: none; padding-block: 8px; color: var(--muted); }
 nav a[aria-current] { color: var(--purple); border-bottom: 2px solid var(--purple); }

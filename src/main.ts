@@ -71,7 +71,7 @@ function render() {
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="#home" aria-label="Beat the Bell home">
-        <span class="brand-mark" aria-hidden="true">b.</span>
+        <img class="brand-mark" src="/favicon.svg" alt="" width="36" height="36">
         <span>Beat the Bell</span>
       </a>
       <nav aria-label="Main navigation">
