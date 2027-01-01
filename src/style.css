@@ -716,13 +716,6 @@ meter::-moz-meter-bar { background: var(--cyan); }
   font-size: 2rem;
 }
 
-.colour-swatch {
-  display: block;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  border: 3px solid rgba(128, 128, 128, .4);
-}
 
 .character-hint {
   margin-top: 20px;
@@ -1021,3 +1014,16 @@ meter::-moz-meter-bar { background: var(--cyan); }
     animation: none;
   }
 }
+
+.animal-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+/* Keep unavailable cosmetics visually inactive. */
+.character-option:disabled:hover {
+  background: transparent;
+  border-color: var(--line);
+}
+.character-option:disabled { cursor: not-allowed; }

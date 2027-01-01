@@ -1,5 +1,5 @@
 
-type Category = 'animals' | 'outfits' | 'colours' | 'accessories';
+type Category = 'animals' | 'outfits' | 'accessories';
 
 type Character = {
   animal: string;
@@ -15,11 +15,23 @@ const defaults: Character = {
   accessory: 'None'
 };
 
-const outfits = ['School Uniform', 'Casual Shirt', 'Hoodie', 'Sports Kit', 'Blazer', 'Jacket'];
-const colours = ['#b6a0d4', '#e5b98d', '#a0c9bd', '#d99ab1', '#a9bde8', '#d5c17d'];
+const outfits = [
+  'School Uniform',
+  'No Outfit',
+  'Casual Shirt',
+  'Hoodie',
+  'Sports Kit',
+  'Blazer',
+  'Jacket'
+];
 const accessories = ['None', 'Glasses', 'Bow Tie', 'Cap', 'Crown', 'Headphones'];
 
-let category: Category = 'outfits';
+function isLocked(category: Category, item: string): boolean {
+  return category === 'outfits' ? !['School Uniform', 'No Outfit'].includes(item)
+    : category === 'accessories' ? item !== 'None' : false;
+}
+
+let category: Category = 'animals';
 let character: Character = { ...defaults };
 
 try {
@@ -30,15 +42,13 @@ try {
     ? saved.animal
     : defaults.animal,
 
-  outfit: outfits.includes(saved.outfit)
+  outfit: !isLocked('outfits', saved.outfit) && outfits.includes(saved.outfit)
     ? saved.outfit
     : defaults.outfit,
 
-  colour: colours.includes(saved.colour)
-    ? saved.colour
-    : defaults.colour,
+  colour: defaults.colour,
 
-  accessory: accessories.includes(saved.accessory)
+  accessory: !isLocked('accessories', saved.accessory) && accessories.includes(saved.accessory)
     ? saved.accessory
     : defaults.accessory
 };
@@ -334,26 +344,53 @@ function avatar() {
   const sprite = spritePaths[character.animal];
 
   if (sprite) {
-    return `
+  return `
+    <div style="
+      position: relative;
+      width: 200px;
+      height: 250px;
+      margin: auto;
+    ">
       <img
         src="/images/UpdtCharacters/${sprite}"
         alt="${character.animal}"
         style="
-          width: 200px;
-          height: 250px;
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
           object-fit: contain;
           image-rendering: pixelated;
         "
       />
-    `;
-  }
+
+      ${character.outfit === 'School Uniform' ? `
+        <img
+          src="/images/UpdtCharacters/Clothes/SchoolUnifromA/SchoolUnifromAStandRight.png"
+          alt="School Uniform"
+          style="
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+            transform: ${character.animal === 'Hedgehog'
+  ? 'translate(23px, -3px) scale(0.98)'
+  : 'translate(28px, -3px) scale(0.98)'};
+          "
+        />
+      ` : ''}
+    </div>
+  `;
+}
   const outfit = character.outfit;
   const animal = character.animal;
   const uniform = outfit === 'School Uniform';
   const casual = outfit === 'Casual Shirt';
   const hoodie = outfit === 'Hoodie';
 
-  const outfitColour = uniform
+  const outfitColour = outfit === 'No Outfit' ? '#956b4c' : uniform
     ? '#637a91'
     : casual
       ? '#5bc0eb'
@@ -405,7 +442,7 @@ function avatar() {
   return `
     <svg viewBox="0 0 200 250"
       role="img"
-      aria-label="Your customised cat character">
+      aria-label="Your customised ${animal} character">
 
       <!-- Shadow -->
       <ellipse cx="100" cy="230" rx="54" ry="9"
@@ -422,12 +459,12 @@ function avatar() {
           stroke="#51465b"
           stroke-width="3"/>
 
-<!-- Sleeve cuffs -->
+${outfit !== 'No Outfit' ? `<!-- Sleeve cuffs -->
 <path d="M51 190 L73 196
          M127 196 L149 190"
   fill="none"
   stroke="#51465b"
-  stroke-width="3"/>
+  stroke-width="3"/>` : ''}
 
 
       <!-- Clothing -->
@@ -534,7 +571,6 @@ export function renderCharacterPage(): string {
         <div class="character-tabs">
           <button type="button" data-category="animals">Animals</button>
           <button type="button" data-category="outfits">Outfits</button>
-          <button type="button" data-category="colours">Colours</button>
           <button type="button" data-category="accessories">Accessories</button>
        </div>
 
@@ -564,30 +600,39 @@ export function bindCharacterPage(): void {
     const items =
       category === 'animals' ? animals :
       category === 'outfits' ? outfits :
-      category === 'colours' ? colours :
       accessories;
 
     if (options) {
       options.innerHTML = items.map((item, index) => {
-        const locked = category !== 'animals' && index >= 3;
-
+        const locked = isLocked(category, item);
         const selected =
           category === 'animals' ? character.animal === item :
           category === 'outfits' ? character.outfit === item :
-          category === 'colours' ? character.colour === item :
           character.accessory === item;
 
         const icon =
           category === 'animals'
-            ? ['🦊', '🦡', '🦔', '🦦'][index]
-            : category === 'colours'
-              ? `<span class="colour-swatch" style="background:${item}"></span>`
+            ? [
+    '<img src="/images/UpdtCharacters/Fox/FoxStandRight.png" class="animal-icon" alt="Fox">',
+    '<img src="/images/UpdtCharacters/badger/BadgerStandRight.png" class="animal-icon" alt="Badger">',
+    '<img src="/images/UpdtCharacters/Hedgehog/HedgehogStandRight.png" class="animal-icon" alt="Hedgehog">',
+    '🦦'
+  ][index]
               : category === 'outfits'
-                ? ['👔', '👕', '🧥', '🏃', '🤵', '🧥'][index]
+               ? [
+    '<img src="/images/UpdtCharacters/Clothes/SchoolUnifromA/SchoolUnifromAStandRight.png" class="animal-icon" alt="School Uniform">',
+    '🚫',
+    '👕',
+    '🧥',
+    '🏃',
+    '🤵',
+    '🧥'
+  ][index]
                 : ['✨', '👓', '🎀', '🧢', '👑', '🎧'][index];
 
         return `
           <button type="button"
+            aria-pressed="${selected}"
             class="character-option ${selected ? 'selected' : ''}"
             data-item="${index}"
             ${locked ? 'disabled' : ''}>
@@ -597,7 +642,7 @@ export function bindCharacterPage(): void {
             </span>
 
             <span>
-              ${category === 'colours' ? 'Colour ' + (index + 1) : item}
+              ${item}
             </span>
 
             ${locked ? '<span>🔒</span>' : selected ? '<span>✔</span>' : ''}
@@ -610,11 +655,10 @@ export function bindCharacterPage(): void {
       button.addEventListener('click', () => {
         const index = Number(button.dataset.item);
 
-        if (category !== 'animals' && index >= 3) return;
+        if (!Number.isInteger(index) || !items[index] || isLocked(category, items[index])) return;
 
         if (category === 'animals') character.animal = animals[index];
         if (category === 'outfits') character.outfit = outfits[index];
-        if (category === 'colours') character.colour = colours[index];
         if (category === 'accessories') character.accessory = accessories[index];
 
         saveCharacter();
