@@ -1,4 +1,5 @@
 
+import { getRewardBalance, recordQuizResult } from './quizProgress';
 import {
   mathsQuestions,
   englishQuestions,
@@ -30,6 +31,7 @@ export function renderQuiz(): string {
         <p>Score: <span id="quiz-score">0</span></p>
         <p>Streak: <span id="quiz-streak">0</span></p>
         <p>Multiplier: <span id="quiz-multiplier">x1</span></p>
+        <p>Difficulty: <span id="quiz-difficulty" data-difficulty="easy">Easy</span></p>
       </div>
 
       <div class="quiz-question">
@@ -58,9 +60,6 @@ export function bindQuiz(): void {
         ? scienceQuestions
         : mathsQuestions;
 
-console.log('Selected subject:', subjectName);
-console.log('Questions loaded:', selectedSubject.length);
-console.log('First question:', selectedSubject[0]);
 
 
   const questionText = document.querySelector<HTMLElement>('#question-text');
@@ -85,6 +84,8 @@ console.log('First question:', selectedSubject[0]);
   let totalAnswered = 0;
   let answered = false;
   let quizFinished = false;
+  const quizContainer = questionText.closest<HTMLElement>('.quiz-container');
+  const mistakes: { question: string; selected: string; correct: string }[] = [];
 
   const quizDuration = 120;
   const endTime = Date.now() + quizDuration * 1000;
@@ -171,20 +172,40 @@ const queues: Record<Difficulty, QuizQuestion[]> = {
 };
 
 let currentQuestion: QuizQuestion;
+let previousQuestion: QuizQuestion | undefined;
+
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char] ?? char));
+}
 
 function getNextQuestion(difficulty: Difficulty): QuizQuestion {
   if (queues[difficulty].length === 0) {
-    queues[difficulty] = [...difficultyBanks[difficulty]];
-
-    // Shuffle the questions within this difficulty.
-    for (let i = queues[difficulty].length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [queues[difficulty][i], queues[difficulty][j]] =
-        [queues[difficulty][j], queues[difficulty][i]];
+    queues[difficulty] = shuffle(difficultyBanks[difficulty]);
+    const last = queues[difficulty].length - 1;
+    if (last > 0 && queues[difficulty][last] === previousQuestion) {
+      [queues[difficulty][last], queues[difficulty][0]] =
+        [queues[difficulty][0], queues[difficulty][last]];
     }
   }
-
-  return queues[difficulty].pop()!;
+  const question = queues[difficulty].pop()!;
+  previousQuestion = question;
+  const choices = shuffle(question.answers.map((answer, index) => ({ answer, index })));
+  return {
+    question: question.question,
+    answers: choices.map(choice => choice.answer),
+    correctAnswer: choices.findIndex(choice => choice.index === question.correctAnswer)
+  };
 }
 
   function getMultiplier(): number {
@@ -255,7 +276,7 @@ function showComboEffect(correct: boolean): void {
 
 
   function showQuestion(): void {
-    if (quizFinished) return;
+    if (quizFinished || !quizContainer?.isConnected) return;
 
     if (Date.now() >= endTime) {
       showResults();
@@ -283,7 +304,7 @@ if (difficultyDisplay) {
     answersContainer!.innerHTML = currentQuestion.answers
       .map((answer, index) => `
         <button type="button" class="quiz-answer" data-answer="${index}">
-          ${answer}
+          ${escapeHtml(answer)}
         </button>
       `).join('');
 
@@ -296,7 +317,7 @@ if (difficultyDisplay) {
   }
 
   function checkAnswer(selectedAnswer: number): void {
-    if (answered || quizFinished) return;
+    if (answered || quizFinished || !quizContainer?.isConnected) return;
 
     if (Date.now() >= endTime) {
       showResults();
@@ -321,6 +342,11 @@ if (difficultyDisplay) {
         `Correct! +${earnedPoints} points (x${multiplier})`;
     } else {
       streak = 0;
+      mistakes.push({
+        question: currentQuestion.question,
+        selected: currentQuestion.answers[selectedAnswer],
+        correct: currentQuestion.answers[currentQuestion.correctAnswer]
+      });
 
       feedback!.textContent =
         `Incorrect! The correct answer was ${
@@ -337,6 +363,14 @@ showComboEffect(
 
     answersContainer!.querySelectorAll<HTMLButtonElement>('button')
       .forEach((button) => {
+        const index = Number(button.dataset.answer);
+        if (index === currentQuestion.correctAnswer) {
+          button.classList.add('answer-correct');
+          button.textContent += ' ✓';
+        } else if (index === selectedAnswer) {
+          button.classList.add('answer-incorrect');
+          button.textContent += ' ✗';
+        }
         button.disabled = true;
       });
 
@@ -379,8 +413,10 @@ showComboEffect(
       window.clearTimeout(nextQuestionTimeout);
     }
 
-    const container = document.querySelector<HTMLElement>('.quiz-container');
-    if (!container) return;
+    const container = quizContainer;
+    if (!container?.isConnected) return;
+    const result = recordQuizResult(subjectName, score, correctAnswers);
+    const rewardPoints = correctAnswers * 10;
 
    
     
@@ -389,14 +425,14 @@ const accuracy = totalAnswered > 0
   : 0;
 
 const grade =
-  accuracy >= 90 ? 'S' :
+  totalAnswered === 0 ? '—' : accuracy >= 90 ? 'S' :
   accuracy >= 80 ? 'A' :
   accuracy >= 70 ? 'B' :
   accuracy >= 60 ? 'C' :
   accuracy >= 50 ? 'D' : 'E';
 
 const gradeMessage =
-  accuracy >= 90 ? 'LEGENDARY PERFORMANCE!' :
+  totalAnswered === 0 ? 'TRY AGAIN!' : accuracy >= 90 ? 'LEGENDARY PERFORMANCE!' :
   accuracy >= 80 ? 'AMAZING WORK!' :
   accuracy >= 70 ? 'GREAT JOB!' :
   accuracy >= 60 ? 'NICE WORK!' :
@@ -415,7 +451,7 @@ container.innerHTML = `
       <p class="results-label">YOUR FINAL SCORE</p>
       <h1 id="animated-final-score">0</h1>
       <div class="results-grade">
-        GRADE ${grade} · ${gradeMessage}
+        ARCADE RANK ${grade} · ${gradeMessage}
       </div>
     </div>
 
@@ -445,6 +481,20 @@ container.innerHTML = `
       </div>
     </div>
 
+    <div class="quiz-progress-summary">
+      <p><strong>⭐ +${rewardPoints} reward points</strong> · 10 per correct answer</p>
+      <p>Balance: <strong>${getRewardBalance().toLocaleString('en-GB')} pts</strong></p>
+      <p>${subjectName} personal best: <strong>${result.bestScore.toLocaleString('en-GB')}</strong>${result.isNewBest ? ' · NEW BEST!' : ''}</p>
+      ${result.saved ? '' : '<p>Browser storage is unavailable. Progress could not be saved.</p>'}
+    </div>
+    <details class="quiz-review">
+      <summary>Review missed answers (${mistakes.length})</summary>
+      ${mistakes.length ? '<ol>' + mistakes.map(item => `<li>
+        <strong>${escapeHtml(item.question)}</strong>
+        <p class="review-incorrect">Your answer: ${escapeHtml(item.selected)}</p>
+        <p class="review-correct">Correct answer: ${escapeHtml(item.correct)}</p>
+      </li>`).join('') + '</ol>' : '<p>' + (totalAnswered ? 'No incorrect answers!' : 'No questions answered.') + '</p>'}
+    </details>
     <div class="results-actions">
       <button type="button" id="play-again" class="results-play-button">
         🔄 PLAY AGAIN
@@ -484,7 +534,8 @@ if (animatedScore) {
 
     document.querySelector<HTMLButtonElement>('#play-again')
       ?.addEventListener('click', () => {
-        window.location.reload();
+        container.outerHTML = renderQuiz();
+        bindQuiz();
       });
   }
 

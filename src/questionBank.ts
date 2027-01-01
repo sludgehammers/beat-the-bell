@@ -64,14 +64,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Calculate 19 × 3.",
+    "question": "Write 0.35 as a fraction in its simplest form.",
     "answers": [
-      "76",
-      "63",
-      "54",
-      "57"
+      "7/20",
+      "35/10",
+      "3/5",
+      "7/10"
     ],
-    "correctAnswer": 3
+    "correctAnswer": 0
   },
   {
     "question": "Calculate 24 × 6.",
@@ -94,14 +94,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "Calculate 17 × 8.",
+    "question": "Round 7.846 to two decimal places.",
     "answers": [
-      "128",
-      "152",
-      "153",
-      "136"
+      "7.84",
+      "7.8",
+      "7.85",
+      "7.86"
     ],
-    "correctAnswer": 3
+    "correctAnswer": 2
   },
   {
     "question": "What is the square root of 144?",
@@ -164,14 +164,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "What is the square root of 121?",
+    "question": "Find the median of 3, 5, 7, 9 and 12.",
     "answers": [
-      "14",
+      "5",
+      "7",
       "9",
-      "12",
-      "11"
+      "12"
     ],
-    "correctAnswer": 3
+    "correctAnswer": 1
   },
   {
     "question": "What is the square root of 324?",
@@ -194,14 +194,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "What is the square root of 289?",
+    "question": "Simplify the ratio 18:24.",
     "answers": [
-      "17",
-      "18",
-      "15",
-      "20"
+      "2:3",
+      "9:12",
+      "3:4",
+      "4:3"
     ],
-    "correctAnswer": 0
+    "correctAnswer": 2
   },
   {
     "question": "What is 10% of 250?",
@@ -274,12 +274,12 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "What is 75% of 80?",
+    "question": "A fair die is rolled. What is the probability of rolling a 5?",
     "answers": [
-      "65",
-      "60",
-      "70",
-      "55"
+      "1/5",
+      "1/6",
+      "5/6",
+      "1/2"
     ],
     "correctAnswer": 1
   },
@@ -294,12 +294,12 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "What is 60% of 150?",
+    "question": "Find the mean of 4, 6, 8 and 10.",
     "answers": [
-      "85",
-      "95",
-      "90",
-      "100"
+      "6",
+      "8",
+      "7",
+      "9"
     ],
     "correctAnswer": 2
   },
@@ -394,14 +394,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Solve 2x + 8 = 30.",
+    "question": "A straight line has equation y = 3x + 2. What is its gradient?",
     "answers": [
-      "13",
-      "10",
-      "11",
-      "12"
+      "2",
+      "3",
+      "5",
+      "−3"
     ],
-    "correctAnswer": 2
+    "correctAnswer": 1
   },
   {
     "question": "Convert 3/4 to a percentage.",
@@ -484,14 +484,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "Convert 13/20 to a percentage.",
+    "question": "A bag contains 4 red and 6 blue counters. Two are selected without replacement. What is the probability both are red?",
     "answers": [
-      "70%",
-      "60%",
-      "65%",
-      "75%"
+      "4/25",
+      "2/15",
+      "1/5",
+      "3/10"
     ],
-    "correctAnswer": 2
+    "correctAnswer": 1
   },
   {
     "question": "Convert 1/4 to a percentage.",
@@ -534,14 +534,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "Find the area of a rectangle measuring 15 cm by 4 cm.",
+    "question": "Find the perimeter of a rectangle measuring 6 cm by 9 cm.",
     "answers": [
-      "75 cm²",
-      "60 cm²",
-      "38 cm²",
-      "56 cm²"
+      "54 cm",
+      "15 cm",
+      "30 cm",
+      "36 cm"
     ],
-    "correctAnswer": 1
+    "correctAnswer": 2
   },
   {
     "question": "Find the area of a rectangle measuring 11 cm by 8 cm.",
@@ -584,12 +584,12 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "Find the area of a rectangle measuring 7 cm by 7 cm.",
+    "question": "Convert 2.5 km into metres.",
     "answers": [
-      "56 cm²",
-      "49 cm²",
-      "42 cm²",
-      "28 cm²"
+      "250 m",
+      "2500 m",
+      "25 m",
+      "25000 m"
     ],
     "correctAnswer": 1
   },
@@ -634,14 +634,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "A right-angled triangle has shorter sides 7 cm and 24 cm. Find its hypotenuse.",
+    "question": "A right-angled triangle has hypotenuse 13 cm and one shorter side 5 cm. Find the other side.",
     "answers": [
-      "26 cm",
-      "31 cm",
-      "25 cm",
-      "24 cm"
+      "8 cm",
+      "12 cm",
+      "10 cm",
+      "18 cm"
     ],
-    "correctAnswer": 2
+    "correctAnswer": 1
   },
   {
     "question": "A right-angled triangle has shorter sides 9 cm and 12 cm. Find its hypotenuse.",
@@ -674,14 +674,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "A right-angled triangle has shorter sides 10 cm and 24 cm. Find its hypotenuse.",
+    "question": "A right-angled triangle has opposite side 6 cm and hypotenuse 10 cm. What is sin θ?",
     "answers": [
-      "26 cm",
-      "25 cm",
-      "27 cm",
-      "34 cm"
+      "0.8",
+      "1.6",
+      "0.6",
+      "0.4"
     ],
-    "correctAnswer": 0
+    "correctAnswer": 2
   },
   {
     "question": "A right-angled triangle has shorter sides 15 cm and 20 cm. Find its hypotenuse.",
@@ -734,14 +734,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "Find the nth term of the sequence 13, 16, 19, 22, ...",
+    "question": "Solve x² − 5x + 6 = 0.",
     "answers": [
-      "11n + 3",
-      "2n + 11",
-      "3n + 13",
-      "3n + 10"
+      "x = 2 or 3",
+      "x = −2 or −3",
+      "x = 1 or 6",
+      "x = 0 or 5"
     ],
-    "correctAnswer": 3
+    "correctAnswer": 0
   },
   {
     "question": "Find the nth term of the sequence 15, 18, 21, 24, ...",
@@ -774,14 +774,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Find the nth term of the sequence 21, 24, 27, 30, ...",
+    "question": "Factorise 6x² + 9x.",
     "answers": [
-      "3n + 21",
-      "2n + 19",
-      "19n + 3",
-      "3n + 18"
+      "3x(2x + 3)",
+      "3(2x + 3)",
+      "x(6x + 3)",
+      "6x(x + 9)"
     ],
-    "correctAnswer": 3
+    "correctAnswer": 0
   },
   {
     "question": "Find the nth term of the sequence 23, 26, 29, 32, ...",
@@ -864,22 +864,22 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Expand and simplify (3x + 8)². ",
+    "question": "Simplify (3x²)(4x³).",
     "answers": [
-      "9x² + 48x + 8",
-      "9x² + 24x + 64",
-      "9x² + 48x + 64",
-      "9x² + 64x + 48"
+      "7x⁵",
+      "12x⁶",
+      "12x⁵",
+      "7x⁶"
     ],
     "correctAnswer": 2
   },
   {
-    "question": "Expand and simplify (4x + 9)². ",
+    "question": "Find the equation of a line with gradient 4 and y-intercept −3.",
     "answers": [
-      "16x² + 72x + 81",
-      "16x² + 81x + 72",
-      "16x² + 36x + 81",
-      "16x² + 72x + 9"
+      "y = 4x − 3",
+      "y = −3x + 4",
+      "y = 4x + 3",
+      "y = −4x − 3"
     ],
     "correctAnswer": 0
   },
@@ -894,14 +894,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Expand and simplify (7x + 8)². ",
+    "question": "Solve simultaneously: x + y = 9 and x − y = 3.",
     "answers": [
-      "49x² + 112x + 8",
-      "49x² + 112x + 64",
-      "49x² + 64x + 112",
-      "49x² + 56x + 64"
+      "x = 3, y = 6",
+      "x = 5, y = 4",
+      "x = 6, y = 3",
+      "x = 7, y = 2"
     ],
-    "correctAnswer": 1
+    "correctAnswer": 2
   },
   {
     "question": "A £80 item is reduced by 20%. What is the sale price?",
@@ -974,14 +974,14 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "A £140 item is reduced by 15%. What is the sale price?",
+    "question": "A price increases from £80 to £100. Find the percentage increase.",
     "answers": [
-      "£119",
-      "£129",
-      "£21",
-      "£161"
+      "20%",
+      "25%",
+      "80%",
+      "125%"
     ],
-    "correctAnswer": 0
+    "correctAnswer": 1
   },
   {
     "question": "A £300 item is reduced by 35%. What is the sale price?",
@@ -994,27 +994,27 @@ export const mathsQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "A £400 item is reduced by 12%. What is the sale price?",
+    "question": "After a 20% discount, a coat costs £48. What was its original price?",
     "answers": [
-      "£448",
-      "£48",
-      "£362",
-      "£352"
+      "£57.60",
+      "£60",
+      "£38.40",
+      "£68"
     ],
-    "correctAnswer": 3
+    "correctAnswer": 1
   }
 ];
 
 export const englishQuestions: QuizQuestion[] = [
   {
-    "question": "Which word is an adjective?",
+    "question": "Which word describes a noun in the phrase “a vivid sunset”?",
     "answers": [
-      "Swiftly",
-      "Sing",
-      "Vivid",
-      "Run"
+      "a",
+      "vivid",
+      "sunset",
+      "a vivid sunset"
     ],
-    "correctAnswer": 2
+    "correctAnswer": 1
   },
   {
     "question": "Which word is an adverb?",
@@ -1067,12 +1067,12 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "Which word is a pronoun?",
+    "question": "Which word is the subject pronoun in “They are revising”?",
     "answers": [
       "Their",
       "There",
       "They",
-      "Themselfs"
+      "Revising"
     ],
     "correctAnswer": 2
   },
@@ -1177,7 +1177,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "What is rhetorical question?",
+    "question": "What is a rhetorical question?",
     "answers": [
       "A question with four options",
       "A question in reported speech",
@@ -1197,12 +1197,12 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "What is a semantic field?",
+    "question": "Which group of words belongs to the semantic field of the sea?",
     "answers": [
-      "A group of words linked by meaning",
-      "A set of words with identical spelling",
-      "A list of irregular verbs",
-      "A paragraph containing only nouns"
+      "Tide, wave, current",
+      "Desk, pencil, ruler",
+      "Cloud, thunder, lightning",
+      "Leaf, bark, root"
     ],
     "correctAnswer": 0
   },
@@ -1247,7 +1247,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "Which sentence is punctuated correctly?",
+    "question": "Which sentence uses correct capitalisation and punctuation?",
     "answers": [
       "Where are you going,",
       "Where are you going.",
@@ -1557,12 +1557,12 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "What does “analyse” usually require in English?",
+    "question": "Which sentence analyses the effect of a metaphor?",
     "answers": [
-      "Explaining how details create meaning or effects",
-      "Only copying a quotation",
-      "Only counting words",
-      "Only retelling the plot"
+      "The storm suggests the character’s growing anger.",
+      "The story has three pages.",
+      "The writer uses a metaphor.",
+      "The character walks outside."
     ],
     "correctAnswer": 0
   },
@@ -1717,12 +1717,12 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "What is enjambment?",
+    "question": "A sentence in a poem continues across a line break without finishing. What is this called?",
     "answers": [
-      "A poem with no title",
-      "A repeated word at the start of lines",
-      "A line of poetry continuing without a pause into the next",
-      "A line ending with a full stop"
+      "Caesura",
+      "Refrain",
+      "Enjambment",
+      "End rhyme"
     ],
     "correctAnswer": 2
   },
@@ -1807,7 +1807,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "Which spelling of necessary is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Neccesary",
       "Necessary",
@@ -1817,7 +1817,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "Which spelling of separate is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Separate",
       "Sepperate",
@@ -1827,7 +1827,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "Which spelling of definitely is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Definately",
       "Definitly",
@@ -1837,7 +1837,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Which spelling of accommodation is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Accommodation",
       "Accomodation",
@@ -1847,7 +1847,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "Which spelling of embarrass is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Embarass",
       "Embaras",
@@ -1857,7 +1857,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Which spelling of occurrence is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Occurence",
       "Occurrance",
@@ -1867,7 +1867,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "Which spelling of privilege is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Privilege",
       "Priviledge",
@@ -1877,7 +1877,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "Which spelling of rhythm is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Rythym",
       "Rythm",
@@ -1887,7 +1887,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "Which spelling of conscience is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Conscence",
       "Consciense",
@@ -1897,7 +1897,7 @@ export const englishQuestions: QuizQuestion[] = [
     "correctAnswer": 2
   },
   {
-    "question": "Which spelling of maintenance is correct?",
+    "question": "Which word is spelled correctly?",
     "answers": [
       "Maintenance",
       "Maintainance",
@@ -2410,7 +2410,7 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 0
   },
   {
-    "question": "What do plants absorb for photosynthesis?",
+    "question": "Which gas do plants take in from the air for photosynthesis?",
     "answers": [
       "Carbon dioxide",
       "Hydrogen",
@@ -2560,7 +2560,7 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "How many chromosomes are normally in a human body cell?",
+    "question": "How many chromosomes are normally in a nucleated human body cell?",
     "answers": [
       "23",
       "44",
@@ -2670,12 +2670,12 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "Which equation relates force, mass and acceleration?",
+    "question": "A 4 kg object accelerates at 3 m/s². What is the resultant force?",
     "answers": [
-      "F = a/m",
-      "F = ma",
-      "F = m + a",
-      "F = m/a"
+      "7 N",
+      "12 N",
+      "1.3 N",
+      "4 N"
     ],
     "correctAnswer": 1
   },
@@ -2730,12 +2730,12 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "What is density calculated as?",
+    "question": "An object has mass 200 g and volume 50 cm³. What is its density?",
     "answers": [
-      "Mass × volume",
-      "Volume ÷ mass",
-      "Mass ÷ volume",
-      "Force ÷ time"
+      "0.25 g/cm³",
+      "250 g/cm³",
+      "4 g/cm³",
+      "10 g/cm³"
     ],
     "correctAnswer": 2
   },
@@ -2770,22 +2770,22 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "What is the equation for electrical power?",
+    "question": "A device uses 2 A at 12 V. What is its electrical power?",
     "answers": [
-      "P = I + V",
-      "P = IV",
-      "P = V/I",
-      "P = I/V"
+      "6 W",
+      "24 W",
+      "14 W",
+      "10 W"
     ],
     "correctAnswer": 1
   },
   {
-    "question": "What is Ohm’s law for an ohmic conductor at constant temperature?",
+    "question": "A resistor has resistance 6 Ω and current 2 A. What is the potential difference?",
     "answers": [
-      "V = IR",
-      "V = R/I",
-      "V = I + R",
-      "V = I/R"
+      "12 V",
+      "3 V",
+      "8 V",
+      "4 V"
     ],
     "correctAnswer": 0
   },
@@ -2840,12 +2840,12 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 1
   },
   {
-    "question": "Which equation relates wave speed, frequency and wavelength?",
+    "question": "A wave has frequency 5 Hz and wavelength 2 m. What is its speed?",
     "answers": [
-      "v = fλ",
-      "v = f + λ",
-      "v = λ/f",
-      "v = f/λ"
+      "10 m/s",
+      "7 m/s",
+      "2.5 m/s",
+      "0.4 m/s"
     ],
     "correctAnswer": 0
   },
@@ -2900,12 +2900,12 @@ export const scienceQuestions: QuizQuestion[] = [
     "correctAnswer": 3
   },
   {
-    "question": "What is half-life in radioactivity?",
+    "question": "A radioactive sample has an activity of 80 Bq. What is its activity after two half-lives?",
     "answers": [
-      "Time for temperature to halve",
-      "Time for the activity or number of undecayed nuclei to halve",
-      "Time for all nuclei to decay",
-      "Time for mass to double"
+      "40 Bq",
+      "20 Bq",
+      "10 Bq",
+      "0 Bq"
     ],
     "correctAnswer": 1
   },

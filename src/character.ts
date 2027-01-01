@@ -1,4 +1,4 @@
-
+import { getRewardBalance } from './quizProgress';
 type Category = 'animals' | 'outfits' | 'accessories';
 
 type Character = {
@@ -555,7 +555,7 @@ export function renderCharacterPage(): string {
     <section class="character-page">
       <div class="character-heading">
         <h1>Character Customisation</h1>
-        <div class="character-points">⭐ 1,250 pts <small>Demo balance</small></div>
+        <div class="character-points">⭐ ${getRewardBalance().toLocaleString('en-GB')} pts <small>Reward balance</small></div>
       </div>
       <p>Make your character your own before heading into the classroom!</p>
 
@@ -575,7 +575,7 @@ export function renderCharacterPage(): string {
        </div>
 
           <div id="character-options" class="character-options"></div>
-          <p class="character-hint">Locked cosmetics will become available through revision rewards.</p>
+          <p class="character-hint">More outfits and accessories are coming soon.</p>
         </div>
       </div>
       <a class="button" href="#student">← Back to Student Page</a>
