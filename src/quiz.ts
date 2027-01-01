@@ -1,129 +1,25 @@
 
+import {
+  mathsQuestions,
+  englishQuestions,
+  scienceQuestions
+} from './questionBank';
+
 export interface QuizQuestion {
   question: string;
   answers: string[];
   correctAnswer: number;
 }
 
-export const mathsQuestions: QuizQuestion[] = [
-  {
-    question: "What is 12 × 8?",
-    answers: ["84", "96", "108", "112"],
-    correctAnswer: 1
-  },
-  {
-    question: "What is the square root of 144?",
-    answers: ["10", "11", "12", "14"],
-    correctAnswer: 2
-  },
-  {
-    question: "Solve: 3x + 5 = 20",
-    answers: ["3", "5", "7", "10"],
-    correctAnswer: 1
-  },
-  {
-    question: "What is 25% of 200?",
-    answers: ["25", "40", "50", "75"],
-    correctAnswer: 2
-  },
-  {
-    question: "What is 7 squared?",
-    answers: ["14", "42", "49", "56"],
-    correctAnswer: 2
-  }
-];
-
-export const englishQuestions: QuizQuestion[] = [
-  {
-    question: "Which word is an adjective?",
-    answers: ["Run", "Beautiful", "Quickly", "Jump"],
-    correctAnswer: 1
-  },
-  {
-    question: "What is a metaphor?",
-    answers: [
-      "A comparison using like or as",
-      "An exaggeration",
-      "A direct comparison",
-      "A repeated sound"
-    ],
-    correctAnswer: 2
-  },
-  {
-    question: "Which sentence uses correct punctuation?",
-    answers: [
-      "Where are you going.",
-      "Where are you going?",
-      "where are you going?",
-      "Where are you going!"
-    ],
-    correctAnswer: 1
-  },
-  {
-    question: "What is personification?",
-    answers: [
-      "Giving human qualities to non-human things",
-      "Repeating the same word",
-      "Comparing two numbers",
-      "Using words that rhyme"
-    ],
-    correctAnswer: 0
-  },
-  {
-    question: "Which word is a synonym for happy?",
-    answers: ["Angry", "Sad", "Joyful", "Tired"],
-    correctAnswer: 2
-  }
-];
 
 
-
-export const scienceQuestions: QuizQuestion[] = [
-  {
-    question: "What is the chemical symbol for oxygen?",
-    answers: ["O", "Ox", "O2", "Og"],
-    correctAnswer: 0
-  },
-  {
-    question: "Which organ pumps blood around the body?",
-    answers: ["Brain", "Lungs", "Heart", "Liver"],
-    correctAnswer: 2
-  },
-  {
-    question: "What force keeps planets orbiting the Sun?",
-    answers: ["Friction", "Gravity", "Magnetism", "Air resistance"],
-    correctAnswer: 1
-  },
-  {
-    question: "What is the pH of a neutral solution at 25°C?",
-    answers: ["0", "7", "10", "14"],
-    correctAnswer: 1
-  },
-  {
-    question: "Which gas do plants absorb during photosynthesis?",
-    answers: ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
-    correctAnswer: 3
-  }
-];
-
-
-export function renderQuiz(): string {  
-const subjectName =
-  window.location.hash === '#english'
-    ? 'English'
-    : window.location.hash === '#science'
-      ? 'Science'
-      : 'Maths';
-
-
-  
-const firstQuestion =
-  subjectName === 'English'
-    ? englishQuestions[0]
-    : subjectName === 'Science'
-      ? scienceQuestions[0]
-      : mathsQuestions[0];
-
+export function renderQuiz(): string {
+  const subjectName =
+    window.location.hash === '#english'
+      ? 'English'
+      : window.location.hash === '#science'
+        ? 'Science'
+        : 'Maths';
 
   return `
     <section class="quiz-container" aria-labelledby="quiz-title">
@@ -132,117 +28,312 @@ const firstQuestion =
       <div class="quiz-header">
         <p>Time Remaining: <span id="quiz-timer">02:00</span></p>
         <p>Score: <span id="quiz-score">0</span></p>
+        <p>Streak: <span id="quiz-streak">0</span></p>
+        <p>Multiplier: <span id="quiz-multiplier">x1</span></p>
       </div>
 
       <div class="quiz-question">
-        <h3 id="question-text">${firstQuestion.question}</h3>
-
-        <div class="quiz-answers">
-          ${firstQuestion.answers.map((answer, index) => `
-            <button
-              type="button"
-              class="quiz-answer"
-              data-answer="${index}"
-            >
-              ${answer}
-            </button>
-          `).join('')}
-        </div>
+        <h3 id="question-text"></h3>
+        <div class="quiz-answers"></div>
       </div>
 
+      <p id="quiz-combo-message" aria-live="polite"></p>
       <p id="quiz-feedback" aria-live="polite"></p>
     </section>
   `;
 }
 
-
 export function bindQuiz(): void {
- 
-const selectedSubject =
-  window.location.hash === '#english'
-    ? englishQuestions
-    : window.location.hash === '#science'
-      ? scienceQuestions
-      : mathsQuestions;
+  const subjectName =
+    window.location.hash === '#english'
+      ? 'English'
+      : window.location.hash === '#science'
+        ? 'Science'
+        : 'Maths';
 
+  const selectedSubject =
+    subjectName === 'English'
+      ? englishQuestions
+      : subjectName === 'Science'
+        ? scienceQuestions
+        : mathsQuestions;
 
-  let currentQuestion = 0;
-  let score = 0;
-  let answered = false;
-
-  let timeRemaining = 120;
-  let quizFinished = false;
-  let nextQuestionTimeout: ReturnType<typeof setTimeout> | undefined;
-
-  const timerDisplay = document.querySelector<HTMLElement>('#quiz-timer');
-
-  const countdown = window.setInterval(() => {
-    if (quizFinished || !timerDisplay?.isConnected) {
-      window.clearInterval(countdown);
-      return;
-    }
-
-    timeRemaining--;
-
-    const minutes = Math.floor(timeRemaining / 60);
-    const seconds = timeRemaining % 60;
-
-    timerDisplay.textContent =
-      `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-    if (timeRemaining <= 0) {
-      showResults();
-    }
-  }, 1000);
+console.log('Selected subject:', subjectName);
+console.log('Questions loaded:', selectedSubject.length);
+console.log('First question:', selectedSubject[0]);
 
 
   const questionText = document.querySelector<HTMLElement>('#question-text');
   const answersContainer = document.querySelector<HTMLElement>('.quiz-answers');
   const feedback = document.querySelector<HTMLElement>('#quiz-feedback');
   const scoreDisplay = document.querySelector<HTMLElement>('#quiz-score');
-console.log('Quiz elements:', { questionText, answersContainer, feedback, scoreDisplay });
-  if (!questionText || !answersContainer || !feedback || !scoreDisplay) {
+  const streakDisplay = document.querySelector<HTMLElement>('#quiz-streak');
+  const multiplierDisplay = document.querySelector<HTMLElement>('#quiz-multiplier');
+  const timerDisplay = document.querySelector<HTMLElement>('#quiz-timer');
+
+  if (
+    !questionText || !answersContainer || !feedback ||
+    !scoreDisplay || !streakDisplay || !multiplierDisplay || !timerDisplay
+  ) {
     return;
   }
 
+  let score = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let correctAnswers = 0;
+  let totalAnswered = 0;
+  let answered = false;
+  let quizFinished = false;
+
+  const quizDuration = 120;
+  const endTime = Date.now() + quizDuration * 1000;
+
+  let nextQuestionTimeout: number | undefined;
+  let countdown: number | undefined;
+
+  
+
+  
+type Difficulty = 'Easy' | 'Medium' | 'Hard';
+
+function getDifficulty(): Difficulty {
+  if (streak >= 7) return 'Hard';
+  if (streak >= 4) return 'Medium';
+  return 'Easy';
+}
+
+// Question positions are 1-based in these lists.
+const easyPositions: Record<string, number[]> = {
+  Maths: [
+    1, 2, 3, 5, 7, 11, 13, 16, 17, 19,
+    21, 23, 24, 25, 28, 30, 33, 41, 43, 44,
+    50, 51, 53, 54, 59, 60
+  ],
+  English: [
+    1, 2, 3, 4, 5, 6, 7, 11, 12, 13,
+    14, 15, 16, 21, 22, 24, 31, 35, 44, 47,
+    48, 49, 61, 62, 65, 66, 70, 71, 81, 95
+  ],
+  Science: [
+    1, 2, 3, 4, 5, 7, 8, 9, 13, 19,
+    20, 25, 28, 29, 31, 32, 35, 41, 42, 43,
+    44, 49, 50, 60, 61, 62, 63, 64, 68, 70,
+    72, 82, 85, 95
+  ]
+};
+
+const hardPositions: Record<string, number[]> = {
+  Maths: [
+    47, 48, 49, 61, 62, 63, 64, 65, 66, 67,
+    68, 69, 70, 71, 72, 73, 74, 75, 76, 77,
+    78, 79, 80, 81, 82, 83, 84, 85, 86, 87,
+    88, 89, 90, 93, 98, 99, 100
+  ],
+  English: [
+    17, 18, 20, 23, 27, 28, 30, 37, 39, 41,
+    42, 43, 45, 46, 51, 53, 56, 59, 63, 67,
+    72, 73, 76, 78, 80, 86, 88, 99
+  ],
+  Science: [
+    10, 11, 12, 14, 23, 24, 27, 34, 38, 39,
+    46, 48, 51, 53, 55, 58, 59, 67, 69, 73,
+    74, 76, 77, 78, 80, 84, 87, 90, 91, 93,
+    94, 97, 100
+  ]
+};
+
+const easySet = new Set(easyPositions[subjectName]);
+const hardSet = new Set(hardPositions[subjectName]);
+
+const difficultyBanks: Record<Difficulty, QuizQuestion[]> = {
+  Easy: [],
+  Medium: [],
+  Hard: []
+};
+
+selectedSubject.forEach((question, index) => {
+  const position = index + 1;
+
+  const difficulty: Difficulty = easySet.has(position)
+    ? 'Easy'
+    : hardSet.has(position)
+      ? 'Hard'
+      : 'Medium';
+
+  difficultyBanks[difficulty].push(question);
+});
+
+const queues: Record<Difficulty, QuizQuestion[]> = {
+  Easy: [],
+  Medium: [],
+  Hard: []
+};
+
+let currentQuestion: QuizQuestion;
+
+function getNextQuestion(difficulty: Difficulty): QuizQuestion {
+  if (queues[difficulty].length === 0) {
+    queues[difficulty] = [...difficultyBanks[difficulty]];
+
+    // Shuffle the questions within this difficulty.
+    for (let i = queues[difficulty].length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queues[difficulty][i], queues[difficulty][j]] =
+        [queues[difficulty][j], queues[difficulty][i]];
+    }
+  }
+
+  return queues[difficulty].pop()!;
+}
+
+  function getMultiplier(): number {
+    return Math.max(1, streak - 2);
+  }
+
+  
+function updateDisplay(): void {
+  scoreDisplay!.textContent = String(score);
+  streakDisplay!.textContent = String(streak);
+  multiplierDisplay!.textContent = `x${getMultiplier()}`;
+
+  // Update the multiplier glow.
+  multiplierDisplay!.classList.toggle(
+    'combo-active',
+    streak >= 4 && streak < 7
+  );
+
+  multiplierDisplay!.classList.toggle(
+    'combo-fire',
+    streak >= 7
+  );
+}
+
+function showComboEffect(correct: boolean): void {
+  const comboMessage =
+    document.querySelector<HTMLElement>('#quiz-combo-message');
+
+  if (!comboMessage) return;
+
+  // Restart the animation on each answer.
+  multiplierDisplay!.classList.remove('combo-pop');
+  comboMessage.classList.remove(
+    'combo-message-animate',
+    'combo-message-fire'
+  );
+
+  void multiplierDisplay!.offsetWidth;
+
+  if (correct) {
+    if (streak >= 10) {
+      comboMessage.textContent =
+        `💥 UNSTOPPABLE! x${getMultiplier()}`;
+    } else if (streak >= 7) {
+      comboMessage.textContent =
+        `🔥 ON FIRE! x${getMultiplier()}`;
+    } else if (streak >= 4) {
+      comboMessage.textContent =
+        `⚡ COMBO! x${getMultiplier()}`;
+    } else {
+      comboMessage.textContent = '';
+    }
+
+    multiplierDisplay!.classList.add('combo-pop');
+
+    if (streak >= 4) {
+      comboMessage.classList.add('combo-message-animate');
+    }
+
+    if (streak >= 7) {
+      comboMessage.classList.add('combo-message-fire');
+    }
+  } else {
+    comboMessage.textContent = '💔 STREAK LOST!';
+    comboMessage.classList.add('combo-message-animate');
+  }
+}
+
+
   function showQuestion(): void {
-    answered = false;
+    if (quizFinished) return;
 
-    const question = selectedSubject[currentQuestion];
+    if (Date.now() >= endTime) {
+      showResults();
+      return;
+    }
 
-    questionText!.textContent = question.question;
+    
+const difficulty = getDifficulty();
+
+currentQuestion = getNextQuestion(difficulty);
+answered = false;
+
+const difficultyDisplay =
+  document.querySelector<HTMLElement>('#quiz-difficulty');
+
+if (difficultyDisplay) {
+  difficultyDisplay.textContent = difficulty;
+  difficultyDisplay.dataset.difficulty = difficulty.toLowerCase();
+}
+
+
+    questionText!.textContent = currentQuestion.question;
     feedback!.textContent = '';
 
-    answersContainer!.innerHTML = question.answers.map((answer, index) => `
-      <button type="button" class="quiz-answer" data-answer="${index}">
-        ${answer}
-      </button>
-    `).join('');
+    answersContainer!.innerHTML = currentQuestion.answers
+      .map((answer, index) => `
+        <button type="button" class="quiz-answer" data-answer="${index}">
+          ${answer}
+        </button>
+      `).join('');
 
     answersContainer!.querySelectorAll<HTMLButtonElement>('.quiz-answer')
       .forEach((button) => {
-        button.addEventListener('click', () => checkAnswer(Number(button.dataset.answer)));
+        button.addEventListener('click', () => {
+          checkAnswer(Number(button.dataset.answer));
+        });
       });
   }
 
   function checkAnswer(selectedAnswer: number): void {
-    console.log('Answer clicked:', selectedAnswer);
-
     if (answered || quizFinished) return;
 
-    answered = true;
-
-    const question = selectedSubject[currentQuestion];
-
-    if (selectedAnswer === question.correctAnswer) {
-      score += 10;
-      feedback!.textContent = 'Correct! +10 points';
-    } else {
-      feedback!.textContent =
-        `Incorrect! The correct answer was ${question.answers[question.correctAnswer]}.`;
+    if (Date.now() >= endTime) {
+      showResults();
+      return;
     }
 
-    scoreDisplay!.textContent = String(score);
+    answered = true;
+    totalAnswered++;
+
+    if (selectedAnswer === currentQuestion.correctAnswer) {
+      streak++;
+      correctAnswers++;
+
+      bestStreak = Math.max(bestStreak, streak);
+
+      const multiplier = getMultiplier();
+      const earnedPoints = 10 * multiplier;
+
+      score += earnedPoints;
+
+      feedback!.textContent =
+        `Correct! +${earnedPoints} points (x${multiplier})`;
+    } else {
+      streak = 0;
+
+      feedback!.textContent =
+        `Incorrect! The correct answer was ${
+          currentQuestion.answers[currentQuestion.correctAnswer]
+        }. Multiplier reset to x1.`;
+    }
+
+    updateDisplay();
+
+showComboEffect(
+  selectedAnswer === currentQuestion.correctAnswer
+);
+
 
     answersContainer!.querySelectorAll<HTMLButtonElement>('button')
       .forEach((button) => {
@@ -250,78 +341,168 @@ console.log('Quiz elements:', { questionText, answersContainer, feedback, scoreD
       });
 
     nextQuestionTimeout = window.setTimeout(() => {
-      currentQuestion++;
+      nextQuestionTimeout = undefined;
+      showQuestion();
+    }, 800);
+  }
 
-      if (currentQuestion < selectedSubject.length) {
-        showQuestion();
-      } else {
-        showResults();
-      }
-    }, 1500);
+  function updateTimer(): void {
+    if (quizFinished) return;
+
+    const timeRemaining = Math.max(
+      0,
+      Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(timeRemaining / 60);
+    const seconds = timeRemaining % 60;
+
+    timerDisplay!.textContent =
+      `${String(minutes).padStart(2, '0')}:` +
+      `${String(seconds).padStart(2, '0')}`;
+
+    if (timeRemaining <= 0) {
+      showResults();
+    }
   }
 
   function showResults(): void {
-
     if (quizFinished) return;
 
     quizFinished = true;
-    window.clearInterval(countdown);
+
+    if (countdown !== undefined) {
+      window.clearInterval(countdown);
+    }
 
     if (nextQuestionTimeout !== undefined) {
       window.clearTimeout(nextQuestionTimeout);
     }
 
     const container = document.querySelector<HTMLElement>('.quiz-container');
-
     if (!container) return;
 
+   
     
-  
-     const subjectName =
-      window.location.hash === '#english'
-    ? 'English'
-    : window.location.hash === '#science'
-      ? 'Science'
-      : 'Maths';
+const accuracy = totalAnswered > 0
+  ? Math.round((correctAnswers / totalAnswered) * 100)
+  : 0;
 
-  const correctAnswers = score / 10;
-  const totalQuestions = selectedSubject.length;
-  const completed = currentQuestion >= totalQuestions;
+const grade =
+  accuracy >= 90 ? 'S' :
+  accuracy >= 80 ? 'A' :
+  accuracy >= 70 ? 'B' :
+  accuracy >= 60 ? 'C' :
+  accuracy >= 50 ? 'D' : 'E';
 
-  container.innerHTML = `
-    <div class="quiz-results">
-      <h2>${completed ? 'Quiz Complete!' : "Time's Up!"}</h2>
+const gradeMessage =
+  accuracy >= 90 ? 'LEGENDARY PERFORMANCE!' :
+  accuracy >= 80 ? 'AMAZING WORK!' :
+  accuracy >= 70 ? 'GREAT JOB!' :
+  accuracy >= 60 ? 'NICE WORK!' :
+  'KEEP PRACTISING!';
 
-      <p class="results-message">
-        ${completed
-          ? `Well done! You completed the GCSE ${subjectName} Challenge.`
-          : 'The bell has rung! Your revision session is over.'}
-      </p>
+container.innerHTML = `
+  <div class="quiz-results arcade-results">
 
-      <h3>Final Score: ${score} / ${totalQuestions * 10}</h3>
+    <div class="results-heading">
+      <div class="results-trophy">🏆</div>
+      <h2>TIME'S UP!</h2>
+      <p>THE BELL HAS RUNG!</p>
+    </div>
 
-      <p>Correct Answers: ${correctAnswers} / ${totalQuestions}</p>
+    <div class="results-score-card">
+      <p class="results-label">YOUR FINAL SCORE</p>
+      <h1 id="animated-final-score">0</h1>
+      <div class="results-grade">
+        GRADE ${grade} · ${gradeMessage}
+      </div>
+    </div>
 
-      <p>Keep practising to improve your GCSE ${subjectName} knowledge!</p>
+    <div class="results-stats">
+      <div class="results-stat-card">
+        <span class="stat-icon">📝</span>
+        <strong>${totalAnswered}</strong>
+        <span>Questions</span>
+      </div>
 
-      <button type="button" id="play-again" class="quiz-answer">
-        Play Again
+      <div class="results-stat-card">
+        <span class="stat-icon">✅</span>
+        <strong>${correctAnswers}</strong>
+        <span>Correct</span>
+      </div>
+
+      <div class="results-stat-card">
+        <span class="stat-icon">🎯</span>
+        <strong>${accuracy}%</strong>
+        <span>Accuracy</span>
+      </div>
+
+      <div class="results-stat-card">
+        <span class="stat-icon">🔥</span>
+        <strong>${bestStreak}</strong>
+        <span>Best Streak</span>
+      </div>
+    </div>
+
+    <div class="results-actions">
+      <button type="button" id="play-again" class="results-play-button">
+        🔄 PLAY AGAIN
       </button>
 
-      <a href="#student">Return to Student Page</a>
+      <a href="#student" class="results-back-button">
+        RETURN TO STUDENT DASHBOARD
+      </a>
     </div>
-  `;
 
-  document.querySelector<HTMLButtonElement>('#play-again')
-    ?.addEventListener('click', () => {
-      window.location.reload();
-    });
+  </div>
+`;
 
-  
+// Animate the final score.
+const animatedScore =
+  document.querySelector<HTMLElement>('#animated-final-score');
 
-  
+if (animatedScore) {
+  const duration = 1000;
+  const start = performance.now();
+
+  function animateScore(now: number): void {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    animatedScore!.textContent =
+      String(Math.round(score * eased));
+
+    if (progress < 1 && animatedScore!.isConnected) {
+      requestAnimationFrame(animateScore);
+    }
+  }
+
+  requestAnimationFrame(animateScore);
 }
 
-showQuestion();
 
+    document.querySelector<HTMLButtonElement>('#play-again')
+      ?.addEventListener('click', () => {
+        window.location.reload();
+      });
+  }
+
+  // Stop the timer if the quiz is removed from the page.
+  countdown = window.setInterval(() => {
+    if (!timerDisplay!.isConnected) {
+      window.clearInterval(countdown);
+      if (nextQuestionTimeout !== undefined) {
+        window.clearTimeout(nextQuestionTimeout);
+      }
+      quizFinished = true;
+      return;
+    }
+
+    updateTimer();
+  }, 200);
+
+  updateDisplay();
+  showQuestion();
 }
+

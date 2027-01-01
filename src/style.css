@@ -767,3 +767,257 @@ meter::-moz-meter-bar { background: var(--cyan); }
   padding: 12px 20px;
   text-decoration: none;
 }
+
+
+/* BEAT THE BELL - ARCADE COMBO EFFECTS */
+
+#quiz-multiplier {
+  display: inline-block;
+  font-weight: 900;
+  color: #f0b9ff;
+  transition: color 0.2s ease;
+}
+
+#quiz-multiplier.combo-active {
+  color: #e7a6ff;
+  text-shadow:
+    0 0 8px #b96aff,
+    0 0 18px #a855f7;
+}
+
+#quiz-multiplier.combo-fire {
+  color: #ffca70;
+  text-shadow:
+    0 0 8px #ff9d36,
+    0 0 20px #ff681f;
+}
+
+.combo-pop {
+  animation: comboPop 0.45s ease-out;
+}
+
+@keyframes comboPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#quiz-combo-message {
+  min-height: 32px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #e8baff;
+}
+
+.combo-message-animate {
+  animation: comboMessage 0.65s ease-out;
+}
+
+@keyframes comboMessage {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.8);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.combo-message-fire {
+  color: #ffbd69 !important;
+  text-shadow: 0 0 14px #ff762b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-pop,
+  .combo-message-animate {
+    animation: none;
+  }
+}
+
+
+/* ==================================
+   BEAT THE BELL - ARCADE RESULTS
+================================== */
+
+.quiz-container:has(.arcade-results) {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 30px;
+}
+
+.arcade-results {
+  text-align: center;
+  color: #ffffff;
+  animation: resultsAppear 0.6s ease-out;
+}
+
+.results-heading {
+  margin-bottom: 24px;
+}
+
+.results-trophy {
+  font-size: 3.5rem;
+  animation: trophyBounce 1.5s ease-in-out infinite;
+}
+
+.results-heading h2 {
+  font-size: 2.2rem;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.results-heading p {
+  color: #d7b9ed;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.results-score-card {
+  background: #342044;
+  border: 2px solid #a855f7;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.2);
+}
+
+.results-label {
+  color: #e5caff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#animated-final-score {
+  font-size: clamp(3rem, 9vw, 5rem);
+  color: #ffcc70;
+  margin: 10px 0;
+  text-shadow: 0 0 20px rgba(255, 204, 112, 0.5);
+}
+
+.results-grade {
+  display: inline-block;
+  background: #285c4b;
+  color: #baffd9;
+  border-radius: 25px;
+  padding: 9px 18px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.results-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.results-stat-card {
+  background: #342044;
+  border: 1px solid #614078;
+  border-radius: 12px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  font-size: 1.6rem;
+}
+
+.results-stat-card strong {
+  color: #ffffff;
+  font-size: 1.8rem;
+}
+
+.results-stat-card > span:last-child {
+  color: #d7b9ed;
+  font-size: 0.85rem;
+}
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.results-play-button,
+.results-back-button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.results-play-button {
+  background: #5bc0eb;
+  color: #21132f;
+  border: none;
+}
+
+.results-back-button {
+  background: #342044;
+  color: #ffffff;
+  border: 1px solid #77548e;
+}
+
+.results-play-button:hover,
+.results-back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px rgba(168, 85, 247, 0.35);
+}
+
+@keyframes resultsAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 480px) {
+  .quiz-container:has(.arcade-results) {
+    padding: 16px;
+  }
+
+  .results-stat-card {
+    padding: 12px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-results,
+  .results-trophy {
+    animation: none;
+  }
+}
