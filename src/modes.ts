@@ -13,7 +13,7 @@ export function renderStudentPage(): string {
         <p class="eyebrow">Your next revision adventure</p>
         <h1 id="student-title">Ready for the bell?</h1>
         <p class="intro">Step into the school, find your classroom and put your GCSE knowledge to the test.</p>
-        <button class="demo-button" type="button" id="start-quiz">Play Demo</button>
+        <button class="demo-button" type="button" id="start-quiz">Start Revision Quiz</button>
         <p id="demo-status" class="small-note">Test you GCSE Maths knowledge in the two-minute revision challenges</p>
       </div>
       <figure class="school-preview"><img src="/school-bg.svg" alt="Pixel-art illustration of the Beat the Bell school" /><figcaption>Your school adventure starts here</figcaption></figure>
@@ -33,7 +33,7 @@ export function renderStudentPage(): string {
     
       <div class="student-character-card">
         <h2>🐱 Your Character</h2>
-      <p>Customise your character with outfits, colours and accessories!</p>
+      <p>Customise your character with outfits and accessories!</p>
       <a href="#character" class="button">
       🎨 Customise Character
   </a>
